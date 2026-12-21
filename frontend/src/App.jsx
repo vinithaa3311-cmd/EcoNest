@@ -40,7 +40,7 @@ function App() {
   };
 
   useEffect(() => {
-    fetch('http://localhost:5001/api/products')
+    fetch('https://econest-backend-l89g.onrender.com/api/products')
       .then(res => res.json())
       .then(data => setProducts(data))
       .catch(error => console.log('Error:', error));
@@ -99,7 +99,7 @@ function App() {
     }
 
     try {
-      const response = await fetch('http://localhost:5001/api/orders/place', {
+      const response = await fetch('https://econest-backend-l89g.onrender.com/api/orders/place', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -137,7 +137,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:5001/api/orders/myorders/${user.id}`
+        `https://econest-backend-l89g.onrender.com/api/orders/myorders/${user.id}`
       );
 
       const data = await response.json();
@@ -160,7 +160,7 @@ function App() {
   const handleOrderDetails = async (orderId) => {
     try {
       const response = await fetch(
-        `http://localhost:5001/api/orders/details/${user.id}/${orderId}`
+        `https://econest-backend-l89g.onrender.com/api/orders/details/${user.id}/${orderId}`
       );
 
       const data = await response.json();
